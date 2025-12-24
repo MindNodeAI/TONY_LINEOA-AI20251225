@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉義民宿產業數位轉型策略報告 | AI x LINE OA 雙引擎</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#06c755', // LINE Green
+                        secondary: '#2563eb', // AI Blue
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        warm: '#fff7ed', // Warm tone for hospitality
+                        accent: '#f59e0b'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1518182170546-0766aaef31e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-gray-50 leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-dark"><i class="fa-solid fa-hotel text-primary mr-2"></i>嘉義民宿轉型計畫</span>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="#intro" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">前言</a>
+                    <a href="#pain-points" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">痛點</a>
+                    <a href="#solution" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">雙引擎</a>
+                    <a href="#workshop" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">工作坊</a>
+                    <a href="#strategy-report" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">策略報告</a>
+                    <a href="#instructor" class="text-gray-600 hover:text-primary px-2 py-2 font-medium">講師</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <a href="#intro" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">前言</a>
+            <a href="#pain-points" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">產業痛點</a>
+            <a href="#solution" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">雙引擎解方</a>
+            <a href="#workshop" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">實戰工作坊</a>
+            <a href="#strategy-report" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">策略報告</a>
+            <a href="#instructor" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">講師介紹</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-screen flex items-center justify-center text-white relative">
+        <div class="text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <div class="inline-block bg-primary/90 px-4 py-1 rounded-full text-sm font-bold mb-4 tracking-wide shadow-lg">
+                後疫情時代的關鍵戰役
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
+                嘉義民宿產業數位轉型<br>
+                <span class="text-accent">AI</span> 與 <span class="text-primary">LINE OA</span> 雙引擎策略
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 font-light drop-shadow-md">
+                用 AI 解決缺工與內容生產，用 LINE OA 解決訂房依賴與熟客經營。
+            </p>
+            <a href="#pain-points" class="bg-white text-primary font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300 shadow-lg inline-flex items-center">
+                深入了解四大痛點 <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Section 1: Introduction -->
+    <section id="intro" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-dark mb-6">前言：挑戰與契機</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-8 rounded"></div>
+            <p class="text-lg text-gray-600 leading-8 mb-8">
+                在後疫情時代，嘉義民宿業者正面臨<b>「人力短缺」</b>與<b>「數位行銷能力不足」</b>的雙重挑戰。
+                面對高漲的人力成本與碎片化的數位工具，傳統經營模式已顯得力不從心。
+            </p>
+            <div class="bg-warm border-l-4 border-accent p-6 text-left rounded shadow-sm">
+                <p class="text-dark font-medium italic">
+                    「本報告提出一套精準的數位轉型對策：以『AI數位管家』進行內部賦能，結合『LINE OA熟客經營』拓展外部通路，協助業者突破瓶頸，實現永續經營。」
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Pain Points (Interactive Grid) -->
+    <section id="pain-points" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">核心痛點深度剖析</h2>
+                <p class="text-gray-500">嘉義民宿業者的四大營運困境（點擊卡片查看 AI 解方）</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Pain Point 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-2xl relative" onclick="toggleCard(this)">
+                    <div class="p-8 border-b-4 border-red-400 h-full flex flex-col justify-between relative z-10 bg-white transition-transform duration-500 group-hover:-translate-y-2">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
+                                    <i class="fa-solid fa-pen-nib text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">1. 行銷無力</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">忙於房務，社群長期長草。「不知道要發什麼文」，導致 FB/IG 閒置，無法吸引新客，品牌淹沒在資訊海中。</p>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-primary font-bold text-sm uppercase tracking-wider">點擊看解方 <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    </div>
+                    <!-- Overlay Solution -->
+                    <div class="absolute inset-0 bg-primary/95 flex flex-col items-center justify-center text-white p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 text-center">
+                        <i class="fa-solid fa-robot text-4xl mb-4 text-white"></i>
+                        <h4 class="text-2xl font-bold mb-2">AI 金牌小編</h4>
+                        <p>結合在地特色與節氣，一鍵生成吸睛圖文。不再為靈感煩惱！</p>
+                    </div>
+                </div>
+
+                <!-- Pain Point 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-2xl relative" onclick="toggleCard(this)">
+                    <div class="p-8 border-b-4 border-orange-400 h-full flex flex-col justify-between relative z-10 bg-white transition-transform duration-500 group-hover:-translate-y-2">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-500 mr-4">
+                                    <i class="fa-solid fa-comments text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">2. 客服焦慮與商譽風險</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">面對負評感到巨大壓力，缺乏公關經驗，倉促回覆可能激化矛盾，損害辛苦建立的商譽。</p>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-primary font-bold text-sm uppercase tracking-wider">點擊看解方 <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    </div>
+                    <!-- Overlay Solution -->
+                    <div class="absolute inset-0 bg-primary/95 flex flex-col items-center justify-center text-white p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 text-center">
+                        <i class="fa-solid fa-shield-heart text-4xl mb-4 text-white"></i>
+                        <h4 class="text-2xl font-bold mb-2">高情商客服</h4>
+                        <p>AI 判讀情緒，快速生成溫暖得體的回覆，建立評論防護罩。</p>
+                    </div>
+                </div>
+
+                <!-- Pain Point 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-2xl relative" onclick="toggleCard(this)">
+                    <div class="p-8 border-b-4 border-yellow-400 h-full flex flex-col justify-between relative z-10 bg-white transition-transform duration-500 group-hover:-translate-y-2">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 mr-4">
+                                    <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">3. 利潤被侵蝕</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">過度依賴 Agoda、Booking 等 OTA 平台，15-20% 高額佣金如「數位稅」，辛苦一整年，利潤都繳給了平台。</p>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-primary font-bold text-sm uppercase tracking-wider">點擊看解方 <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    </div>
+                    <!-- Overlay Solution -->
+                    <div class="absolute inset-0 bg-secondary/95 flex flex-col items-center justify-center text-white p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 text-center">
+                        <i class="fa-brands fa-line text-4xl mb-4 text-white"></i>
+                        <h4 class="text-2xl font-bold mb-2">零抽成直客管道</h4>
+                        <p>引導顧客至 LINE 官方帳號訂房，100% 利潤留在口袋。</p>
+                    </div>
+                </div>
+
+                <!-- Pain Point 4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-2xl relative" onclick="toggleCard(this)">
+                    <div class="p-8 border-b-4 border-gray-400 h-full flex flex-col justify-between relative z-10 bg-white transition-transform duration-500 group-hover:-translate-y-2">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 mr-4">
+                                    <i class="fa-solid fa-user-slash text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">4. 顧客關係斷裂</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">客人「住完就走」，無法獲取名單，缺乏再行銷機制。經營思維停留在「過路客」，難以轉型為「熟客制」。</p>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-primary font-bold text-sm uppercase tracking-wider">點擊看解方 <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    </div>
+                    <!-- Overlay Solution -->
+                    <div class="absolute inset-0 bg-secondary/95 flex flex-col items-center justify-center text-white p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 text-center">
+                        <i class="fa-solid fa-users-viewfinder text-4xl mb-4 text-white"></i>
+                        <h4 class="text-2xl font-bold mb-2">打造私域流量池</h4>
+                        <p>LINE OA 顧客管理系統，主動推播優惠喚醒舊客，過路客變會員。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Solution (Double Engine) -->
+    <section id="solution" class="py-20 bg-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-blue-50 transform skew-x-12 translate-x-20 -z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-secondary font-bold tracking-wider uppercase">Integration Strategy</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">雙引擎賦能模型</h2>
+                <p class="text-xl text-gray-500 mt-4">AI 是大腦，負責想與做；LINE OA 是手腳，負責傳遞與成交。</p>
+            </div>
+
+            <!-- Inserted Architecture Image -->
+            <div class="mb-16 flex justify-center fade-in-up">
+                <img src="https://i.postimg.cc/yN42r5bX/min-su-chan-ye-AI-yu-LINE-shu-wei-zhuan-xing-ji-hua.jpg" 
+                     alt="民宿產業AI與LINE數位轉型計畫架構圖" 
+                     class="rounded-xl shadow-2xl max-w-full md:max-w-4xl h-auto border-4 border-white/80 transform hover:scale-[1.01] transition duration-500">
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-stretch">
+                <!-- AI Engine -->
+                <div class="flex-1 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl p-8 text-white shadow-xl transform transition hover:-translate-y-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold">Engine 1: AI 數位管家</h3>
+                        <i class="fa-solid fa-brain text-4xl opacity-50"></i>
+                    </div>
+                    <p class="mb-6 opacity-90">數位內容工廠 (Content Factory) - 解決內容生產與效率問題。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-blue-200"></i>
+                            <span><b>金牌小編：</b>在地特色文案自動生成</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-blue-200"></i>
+                            <span><b>高情商客服：</b>負評轉化為機會</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-blue-200"></i>
+                            <span><b>隨身翻譯官：</b>菜單公告多語系化</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-blue-200"></i>
+                            <span><b>視覺微整形：</b>手機照片升級網美照</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Arrow Icon for Desktop -->
+                <div class="hidden md:flex items-center justify-center text-gray-300">
+                    <i class="fa-solid fa-plus text-4xl"></i>
+                </div>
+
+                <!-- LINE Engine -->
+                <div class="flex-1 bg-gradient-to-br from-green-500 to-green-700 rounded-2xl p-8 text-white shadow-xl transform transition hover:-translate-y-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold">Engine 2: LINE OA 經營</h3>
+                        <i class="fa-brands fa-line text-4xl opacity-50"></i>
+                    </div>
+                    <p class="mb-6 opacity-90">數位銷售渠道 (Sales Channel) - 建立自有通路與私域流量。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-green-200"></i>
+                            <span><b>零抽成直客：</b>利潤 100% 自留</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-green-200"></i>
+                            <span><b>客服半自動化：</b>擋下 80% 重複問答</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-green-200"></i>
+                            <span><b>私域流量池：</b>主動喚醒沉睡舊客</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle mt-1 mr-3 text-green-200"></i>
+                            <span><b>圖文選單：</b>APP 等級的服務體驗</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <p class="text-lg font-bold text-gray-700">
+                    <i class="fa-solid fa-arrows-rotate mr-2 text-accent"></i>
+                    商業閉環：AI 生產優質內容 <i class="fa-solid fa-arrow-right mx-2 text-gray-400"></i> LINE OA 精準傳遞與成交
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Workshop Plan (Interactive Tabs) -->
+    <section id="workshop" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark">從策略到落地：實戰工作坊</h2>
+                <p class="text-gray-600 mt-2">6 小時雙模組實戰，保證「即學即用」，帶走數位資產。</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center mb-8">
+                <button onclick="switchTab('module1')" id="tab-module1" class="px-8 py-3 rounded-l-full font-bold text-lg bg-blue-600 text-white shadow-lg z-10 transition-all focus:outline-none ring-2 ring-blue-600 ring-offset-2">
+                    模組一：AI 數位管家
+                </button>
+                <button onclick="switchTab('module2')" id="tab-module2" class="px-8 py-3 rounded-r-full font-bold text-lg bg-white text-gray-500 shadow hover:bg-gray-100 transition-all focus:outline-none">
+                    模組二：LINE OA 經營
+                </button>
+            </div>
+
+            <!-- Tab Content: Module 1 -->
+            <div id="content-module1" class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-blue-600 fade-in-up">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3 text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">AI 數位管家實戰班</h3>
+                        <p class="text-gray-500 mb-4 font-mono text-sm">3 小時 | 內容工廠</p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="text-sm text-blue-900 font-bold">核心目標</p>
+                            <p class="text-sm text-blue-800">降低數位門檻，每間民宿都擁有一位 24 小時 AI 金牌管家。</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 border-l-0 md:border-l border-gray-200 md:pl-8 space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg">AI 金牌小編 (第1小時)</h4>
+                                <p class="text-gray-600 text-sm">解決「沒靈感」。運用 AI 結合節氣與天氣，自動發想貼文，一鍵生成推廣圖文。</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg">AI 貼身管家 (第2小時)</h4>
+                                <p class="text-gray-600 text-sm">解決「客訴與語言」。建立評論防護罩 (高情商回覆)，並將紙本公告瞬間數位化翻譯成英日韓語。</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg">AI 視覺與經營 (第3小時)</h4>
+                                <p class="text-gray-600 text-sm">解決「照片質感」。AI 照片魔術師優化光影，產出網美級素材，準備導入 LINE OA。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Module 2 -->
+            <div id="content-module2" class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-green-600 hidden">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3 text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-green-700 mb-2">LINE OA 熟客經營術</h3>
+                        <p class="text-gray-500 mb-4 font-mono text-sm">3 小時 | 銷售渠道</p>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="text-sm text-green-900 font-bold">核心目標</p>
+                            <p class="text-sm text-green-800">建立私域流量池，打造零抽成直客訂房與自動化服務通道。</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 border-l-0 md:border-l border-gray-200 md:pl-8 space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold mr-4">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg">觀念與策略 (第1小時)</h4>
+                                <p class="text-gray-600 text-sm">建立「私家魚池」觀念。設計獲客漏斗（如加好友送早餐券），讓客人在入住時主動掃碼。</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold mr-4">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg">基礎建置實作 (第2小時)</h4>
+                                <p class="text-gray-600 text-sm">手把手開通帳號。應用 AI 生成的文案設定歡迎訊息，並建立關鍵字自動回應（停車、Wifi）。</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold mr-4">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg">進階應用與導流 (第3小時)</h4>
+                                <p class="text-gray-600 text-sm">建置 APP 等級的圖文選單 (Rich Menu)。設定底部導覽列（訂房、導航），並產出推廣 QR Code 海報。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Course Highlights -->
+    <section id="course-highlights" class="py-20 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block bg-primary/10 px-4 py-1 rounded-full text-primary text-sm font-bold mb-4">
+                    Learning Path
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6">AI × LINE OA 雙引擎工作坊<br>課程核心重點整理</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-8 rounded"></div>
+                <p class="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                    本份精華整理，旨在濃縮「AI × LINE OA 雙引擎工作坊」的核心學習路徑。<br>
+                    我們將針對嘉義民宿產業當前面臨的「人力短缺」與「數位行銷能力不足」兩大挑戰，提供一套清晰的實戰解方。
+                </p>
+            </div>
+
+            <!-- Module 1: AI -->
+            <div class="mb-16">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 rounded-t-2xl shadow-lg flex items-center">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold mr-4">M1</div>
+                    <h3 class="text-2xl font-bold">模組一：AI 數位管家實戰班 (數位內容工廠)</h3>
+                </div>
+                <div class="bg-white border-x border-b border-gray-200 p-8 rounded-b-2xl shadow-lg">
+                    <!-- 1.1 Objectives -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-bold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">1.1 課程目標與核心亮點</h4>
+                        <p class="text-gray-600 mb-4">本課程最大亮點，是導入專為民宿場景設計的「民宿 Copilot」AI 教材工具，不需學習複雜指令，點選即可生成。</p>
+                        <ul class="grid md:grid-cols-3 gap-4">
+                            <li class="bg-blue-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-arrow-trend-down text-blue-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">降低數位門檻</h5>
+                                <p class="text-sm text-gray-600">讓不熟悉電腦的高齡業者，也能用手機輕鬆操作。</p>
+                            </li>
+                            <li class="bg-blue-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-bolt text-blue-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">提升營運效率</h5>
+                                <p class="text-sm text-gray-600">快速產出文案、美圖，大幅縮短文書處理時間。</p>
+                            </li>
+                            <li class="bg-blue-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-language text-blue-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">強化國際接待</h5>
+                                <p class="text-sm text-gray-600">自動化處理外語接待庶務，提升國際友善度。</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 1.2 Table -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-bold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">1.2 解決四大營運痛點</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 text-gray-700">
+                                        <th class="p-4 rounded-tl-lg w-1/2">業者痛點 (Pain Points)</th>
+                                        <th class="p-4 rounded-tr-lg w-1/2 text-blue-700">AI 賦能解方 (Solutions)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm md:text-base">
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">行銷無力</span>忙於房務，社群長期長草，不知寫什麼。</td>
+                                        <td class="p-4 bg-blue-50/50"><span class="font-bold text-blue-600 block mb-1">自動化小編</span>AI 結合節氣與在地特色，一鍵生成吸睛圖文。</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">回覆焦慮</span>害怕面對 Google 負評，不知如何得體回應。</td>
+                                        <td class="p-4 bg-blue-50/50"><span class="font-bold text-blue-600 block mb-1">高情商客服</span>AI 協助撰寫專業且溫暖的評論回覆，守護商譽。</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">語言隔閡</span>外國遊客增加，但菜單與公告只有中文。</td>
+                                        <td class="p-4 bg-blue-50/50"><span class="font-bold text-blue-600 block mb-1">隨身翻譯官</span>拍照即可將菜單、須知翻譯成英日韓語。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">視覺弱勢</span>手機拍攝的房間照片不夠吸引人。</td>
+                                        <td class="p-4 bg-blue-50/50"><span class="font-bold text-blue-600 block mb-1">照片魔術師</span>AI 優化照片光影氛圍，低成本產出網美級素材。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 1.3 Steps -->
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-800 mb-6 border-l-4 border-blue-500 pl-3">1.3 三小時核心操作步驟</h4>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">打造數位分身，成為【AI 金牌小編】</h5>
+                                    <p class="text-gray-600 mt-1">為民宿建立專屬 AI 資料庫，讓 AI 真正「懂」你的特色。學會根據天氣、節慶一鍵生成社群貼文。</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">化解客訴與語言隔閡，成為【AI 貼身管家】</h5>
+                                    <p class="text-gray-600 mt-1">運用 AI 判讀評論情緒，生成高情商回覆。透過視覺辨識，將紙本菜單即時翻譯成多國語言。</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">升級視覺與內容變現，成為【AI 視覺設計師】</h5>
+                                    <p class="text-gray-600 mt-1">利用 AI 修圖優化房間照片。展示如何將圖文內容應用到 LINE OA 經營中。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2: LINE OA -->
+            <div class="mb-16">
+                <div class="bg-gradient-to-r from-green-600 to-green-800 text-white p-6 rounded-t-2xl shadow-lg flex items-center">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold mr-4">M2</div>
+                    <h3 class="text-2xl font-bold">模組二：LINE OA 熟客經營術 (數位銷售渠道)</h3>
+                </div>
+                <div class="bg-white border-x border-b border-gray-200 p-8 rounded-b-2xl shadow-lg">
+                    <!-- 2.1 Objectives -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-bold text-green-800 mb-4 border-l-4 border-green-500 pl-3">2.1 課程目標與核心亮點</h4>
+                        <p class="text-gray-600 mb-4">本課程亮點在於「學以致用」，直接應用上一堂課產出的 AI 素材，現場完成 LINE 官方帳號的建置。</p>
+                        <ul class="grid md:grid-cols-3 gap-4">
+                            <li class="bg-green-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-store text-green-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">建立自有訂房渠道</h5>
+                                <p class="text-sm text-gray-600">將客人引導至 LINE 官方帳號直接預訂。</p>
+                            </li>
+                            <li class="bg-green-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-hand-holding-dollar text-green-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">降低 OTA 依賴</h5>
+                                <p class="text-sm text-gray-600">擺脫 15-20% 高額佣金，把利潤抓在手中。</p>
+                            </li>
+                            <li class="bg-green-50 p-4 rounded-lg">
+                                <i class="fa-solid fa-rotate-left text-green-600 mb-2"></i>
+                                <h5 class="font-bold text-dark">提升顧客回流率</h5>
+                                <p class="text-sm text-gray-600">透過主動推播喚醒舊客，建立穩固熟客基礎。</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 2.2 Table -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-bold text-green-800 mb-4 border-l-4 border-green-500 pl-3">2.2 為何 LINE OA 是民宿最佳平台？</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 text-gray-700">
+                                        <th class="p-4 rounded-tl-lg w-1/2">業者痛點 (Pain Points)</th>
+                                        <th class="p-4 rounded-tr-lg w-1/2 text-green-700">LINE OA 實質效益 (Benefits)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm md:text-base">
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">OTA 抽成高</span>每筆訂單被抽 15-20%，利潤被稀釋。</td>
+                                        <td class="p-4 bg-green-50/50"><span class="font-bold text-green-600 block mb-1">零抽成直客管道</span>引導客人加 LINE 訂房，利潤 100% 留在口袋。</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">客服回覆累</span>每天重複回答「幾點入住？」、「有停車位嗎？」。</td>
+                                        <td class="p-4 bg-green-50/50"><span class="font-bold text-green-600 block mb-1">24h 自動回覆</span>設定關鍵字，讓機器人幫你擋下 80% 重複問題。</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">客人不回流</span>客人住完就走，像斷了線的風箏。</td>
+                                        <td class="p-4 bg-green-50/50"><span class="font-bold text-green-600 block mb-1">主動推播再行銷</span>逢年過節或淡季發送優惠券，喚醒舊客回來住。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4"><span class="font-bold text-red-500 block mb-1">APP 門檻高</span>不擅長操作複雜的後台系統。</td>
+                                        <td class="p-4 bg-green-50/50"><span class="font-bold text-green-600 block mb-1">操作最熟悉</span>介面就是大家每天用的 LINE，業者學習門檻最低。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2.3 Steps -->
+                    <div>
+                        <h4 class="text-xl font-bold text-green-800 mb-6 border-l-4 border-green-500 pl-3">2.3 三小時核心操作步驟</h4>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">建立經營思維，打造【私域流量池】</h5>
+                                    <p class="text-gray-600 mt-1">從公海捕魚轉向私家魚池。學會設計誘因（如加好友送早餐券），引導客人入住時主動加入。</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">完成基礎設定，裝修【數位門面】</h5>
+                                    <p class="text-gray-600 mt-1">使用 AI 生成的素材設定大頭貼、歡迎訊息。設定「停車」、「早餐」等關鍵字自動回應。</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="flex-shrink-0 w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-dark">善用進階功能，建立【服務中心】</h5>
+                                    <p class="text-gray-600 mt-1">實作圖文選單 (Rich Menu) 快捷按鈕（訂房、導航）。產出民宿專屬 QR Code。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusion Box -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200 text-center">
+                <h3 class="text-2xl font-bold text-dark mb-4">總結：AI 與 LINE OA 的雙引擎協作模式</h3>
+                <p class="text-xl text-primary font-bold mb-6">「AI 是大腦，負責想與做；LINE OA 是手腳，負責傳遞與成交。」</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-blue-600 mb-2"><i class="fa-solid fa-brain mr-2"></i>內容生產 (AI 大腦)</h4>
+                        <p class="text-gray-600 text-sm">使用「民宿 Copilot」生成社群貼文、高質感照片、多國語言菜單、高情商回覆文案。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-green-600 mb-2"><i class="fa-brands fa-line mr-2"></i>渠道傳遞 (LINE OA 手腳)</h4>
+                        <p class="text-gray-600 text-sm">將 AI 產出的圖文變成歡迎訊息與 Rich Menu。透過群發精準推播優惠，喚醒舊客回流。</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 italic">
+                    「當 AI 處理了雜事，主人才能將寶貴的時間與心力，回歸到旅宿業最無可取代的本質——提供更有溫度的『人情味』服務。」
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Detailed Strategy Report -->
+    <section id="strategy-report" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block bg-secondary/10 px-4 py-1 rounded-full text-secondary text-sm font-bold mb-4">
+                    White Paper
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6">嘉義民宿產業數位轉型策略報告</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto mb-8 rounded"></div>
+                <p class="text-lg text-gray-600">以 AI 與 LINE 官方帳號雙引擎克服四大經營痛點：完整策略論述</p>
+            </div>
+
+            <!-- Report Body -->
+            <article class="bg-white p-8 md:p-12 rounded-2xl shadow-xl space-y-12 text-gray-700 leading-loose">
+                
+                <!-- Section 1 -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark mb-4 border-b-2 border-gray-100 pb-2">1. 前言：後疫情時代嘉義民宿產業的挑戰與契機</h3>
+                    <p class="mb-4">在後疫情時代，隨著國際旅客逐步回流，國內旅遊市場的競爭亦日益白熱化。位於觀光前線的嘉義民宿業者，正普遍面臨「人力短缺」與「數位行銷能力不足」的雙重挑戰。傳統的經營模式在高漲的人力成本與「碎片化的數位工具」面前，顯得力不從心，不僅限制了服務品質的提升，更壓縮了原有的獲利空間。</p>
+                    <p class="bg-blue-50 p-4 rounded-lg border-l-4 border-secondary text-blue-900 font-medium">
+                        面對此一困境，本報告提出一套精準的數位轉型對策，其核心論述為：「用 AI 解決缺工與內容生產，用 LINE OA 解決訂房依賴與熟客經營。」
+                    </p>
+                </div>
+
+                <!-- Section 2 -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark mb-6 border-b-2 border-gray-100 pb-2">2. 核心痛點深度剖析：嘉義民宿業者的四大營運困境</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-lg text-red-500 mb-2">2.1 行銷無力：社群經營的時間與內容困境</h4>
+                            <p class="text-sm text-gray-600">許多民宿主人身兼數職，社群媒體經營往往最先被犧牲。面臨「不知道要發什麼文」的瓶頸，導致 FB/IG 長期閒置，品牌曝光停滯，淹沒在龐大資訊中。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-red-500 mb-2">2.2 客服焦慮與商譽風險：面對負評的回應壓力</h4>
+                            <p class="text-sm text-gray-600">Google 商家評論至關重要。業者缺乏公關經驗，面對負評常感到焦慮，不知如何得體回應。倉促回覆可能激化矛盾，損害商譽。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-red-500 mb-2">2.3 訂單過度依賴與利潤侵蝕：OTA 平台的兩面刃</h4>
+                            <p class="text-sm text-gray-600">高度依賴 Agoda、Booking.com 雖帶來客源，但議價能力薄弱。15-20% 高額佣金如「數位稅」，嚴重侵蝕利潤空間。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-red-500 mb-2">2.4 顧客關係斷裂與回流困難：缺乏私域流量經營</h4>
+                            <p class="text-sm text-gray-600">住客「住完就走，像斷了線的風箏」。缺乏顧客關係管理，經營思維停留在「過路客」階段，難以轉型為「會員制」，導致熟客回流率低。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark mb-6 border-b-2 border-gray-100 pb-2">3. 整合式數位解方：【AI 數位管家 × LINE OA 熟客經營】</h3>
+                    <p class="mb-6">本解決方案的核心模型：「AI 是大腦，負責想與做；LINE OA 是手腳，負責傳遞與成交。」兩者緊密結合，形成完整數位生態系閉環。</p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold text-blue-800 mb-2">3.1 模組一：AI 數位管家 (Content Factory)</h4>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li><b>AI 金牌小編：</b>結合在地特色與節氣，一鍵生成吸睛圖文，解決行銷無力。</li>
+                                <li><b>高情商客服：</b>判讀負評情緒，生成得體回覆建議，建立「評論防護罩」。</li>
+                                <li><b>隨身翻譯官：</b>將紙本公告瞬間轉為多國語言，提升國際旅客友善度。</li>
+                                <li><b>視覺微整形：</b>自動優化手機照片光影，低成本產出高質感素材。</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold text-green-800 mb-2">3.2 模組二：LINE OA 熟客經營 (Sales Channel)</h4>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li><b>建立零抽成直客管道：</b>引導顧客加入 LINE 訂房，100% 利潤自留。</li>
+                                <li><b>實現客服半自動化：</b>設定關鍵字自動回覆，分擔 50-80% 重複性問題。</li>
+                                <li><b>打造私域流量池：</b>主動推播優惠喚醒舊客，將過路客轉化為會員。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark mb-6 border-b-2 border-gray-100 pb-2">4. 實踐藍圖：從策略到落地的雙模組實戰工作坊</h3>
+                    <p class="mb-4">本計畫規劃了 6 小時的雙模組實戰工作坊，設計理念為「即學即用」。學員在【AI 數位管家實戰班】產出的文案與照片，將直接應用於下一堂【LINE OA 熟客經營術】的門面建置，確保學習成果無縫轉化為數位資產。</p>
+                </div>
+
+                <!-- Section 5 -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark mb-6 border-b-2 border-gray-100 pb-2">5. 預期效益與產業升級願景</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border p-4 rounded-lg">
+                            <h5 class="font-bold text-dark mb-2">業者數位賦能</h5>
+                            <p class="text-sm text-gray-600">具備獨立操作核心能力，擺脫代操依賴，每位學員結業時皆完成專屬 LINE OA 建置。</p>
+                        </div>
+                        <div class="border p-4 rounded-lg">
+                            <h5 class="font-bold text-dark mb-2">營運效率與獲利提升</h5>
+                            <p class="text-sm text-gray-600">AI 節省 80% 文書時間；LINE 直客管道降低 OTA 佣金支出，提升淨利率。</p>
+                        </div>
+                        <div class="border p-4 rounded-lg">
+                            <h5 class="font-bold text-dark mb-2">國際化準備</h5>
+                            <p class="text-sm text-gray-600">快速產出多語系物料，提升對高價值國際自由行旅客 (FIT) 的吸引力。</p>
+                        </div>
+                        <div class="border p-4 rounded-lg">
+                            <h5 class="font-bold text-dark mb-2">產業競爭力提升</h5>
+                            <p class="text-sm text-gray-600">個體升級匯集成整體數位韌性，形成難以複製的區域競爭優勢。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6 -->
+                <div class="bg-gray-100 p-8 rounded-xl text-center">
+                    <h3 class="text-2xl font-bold text-dark mb-4">6. 結論：以科技賦能，回歸服務人情味的本質</h3>
+                    <p class="italic text-gray-600 mb-4">「AI 不會取代民宿主人的熱情，而是釋放主人的時間與壓力，讓他們能回歸旅宿業的本質——提供更有溫度的『人情味』服務。」</p>
+                    <p class="text-gray-600">本計畫旨在協助業者從被動依賴平台轉向主動經營顧客關係。當繁瑣行政交由 AI，客服問題由 LINE OA 回應，主人才能專注於與客人面對面的真誠交流。這份源自人心的溫度，才是嘉義觀光最無可取代的核心價值。</p>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+    <!-- Section 5: Benefits -->
+    <section id="benefits" class="py-20 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold">預期效益與產業升級願景</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition duration-300">
+                    <i class="fa-solid fa-laptop-code text-5xl text-accent mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">數位賦能</h3>
+                    <p class="text-gray-400 text-sm">業者具備獨立操作 AI 與 LINE 的能力，擺脫代操依賴，掌握主導權。</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition duration-300">
+                    <i class="fa-solid fa-chart-line text-5xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">獲利提升</h3>
+                    <p class="text-gray-400 text-sm">節省 80% 文書時間，建立零抽成直客管道，大幅提升淨利率。</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition duration-300">
+                    <i class="fa-solid fa-globe text-5xl text-blue-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">國際接軌</h3>
+                    <p class="text-gray-400 text-sm">即時翻譯多國語言物料，提升對國際自由行旅客 (FIT) 的吸引力。</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg text-center hover:bg-gray-700 transition duration-300">
+                    <i class="fa-solid fa-map-location-dot text-5xl text-red-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">區域競爭力</h3>
+                    <p class="text-gray-400 text-sm">匯集產業數位韌性，形成嘉義民宿聚落的獨特品牌優勢。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="py-20 bg-warm">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-dark mb-8">結論：以科技賦能，回歸人情味</h2>
+            <div class="text-lg text-gray-700 leading-relaxed mb-8">
+                <p class="mb-4">本計畫的核心價值觀在於：「<b>AI 不會取代民宿主人的熱情，而是釋放主人的時間與壓力。</b>」</p>
+                <p>當繁瑣的行政庶務交由 AI 高效處理，當重複的客服問題由 LINE OA 自動回應，民宿主人才能將最寶貴的精力，專注於與客人面對面的真誠交流、分享在地故事，以及創造難忘的旅宿體驗。</p>
+            </div>
+            <p class="text-2xl font-serif text-primary italic font-bold">
+                「這份源自人心的溫度，才是嘉義觀光最無可取代的核心價值。」
+            </p>
+        </div>
+    </section>
+
+    <!-- Instructor Section (New) -->
+    <section id="instructor" class="py-20 bg-white border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark">講師介紹</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mt-4 rounded"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <!-- Profile Image & Basic Info -->
+                <div class="md:w-1/3 text-center md:text-right">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://i.postimg.cc/TPpkDFSq/TONY-lao-shi.jpg" alt="Tony老師" class="w-48 h-48 rounded-full object-cover shadow-xl border-4 border-white mx-auto md:ml-auto">
+                        <div class="absolute bottom-2 right-2 md:right-auto md:left-2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow">AI 導師</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-2">Tony 老師</h3>
+                    <p class="text-primary font-bold mb-4">資深數位行銷科技顧問</p>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl text-left shadow-sm">
+                        <h4 class="font-bold text-blue-800 mb-3 border-b border-blue-200 pb-2"><i class="fa-solid fa-briefcase mr-2"></i>現職</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>龍華科技大學 數位行銷暨跨境商務系 講師</li>
+                            <li>智策慧品牌顧問有限公司 資深數位行銷科技顧問</li>
+                        </ul>
+                        
+                        <h4 class="font-bold text-blue-800 mt-6 mb-3 border-b border-blue-200 pb-2"><i class="fa-solid fa-graduation-cap mr-2"></i>學歷</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>台大 EMBA 商學組</li>
+                            <li>美國 Arizona State University (ASU) 互動式電腦多媒體設計</li>
+                            <li>北科大工業設計</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Detailed Experience -->
+                <div class="md:w-2/3">
+                    <!-- Experience -->
+                    <div class="mb-8">
+                        <h4 class="flex items-center text-xl font-bold text-dark mb-4">
+                            <span class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3 text-gray-600"><i class="fa-solid fa-building"></i></span>
+                            經歷
+                        </h4>
+                        <ul class="space-y-3 text-gray-600 bg-gray-50 p-6 rounded-xl border border-gray-100 text-sm md:text-base">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>轉型創業：脈動心聯股份有限公司創辦人暨執行長</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>宏碁集團建碁AOPEN(代碼:3046) 整合營銷處處長/全球品牌行銷總監 /企業發言人</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>台灣數位看板多媒體聯盟(DSMA) 副會長</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>第29屆亞太廣告年會-雲創台北，雲端數位體驗科技及場域數據行銷整合總規劃</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>經濟部騰龍計畫，顧客參與式服務設計規劃，偕同計畫主持人</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>台灣農產品生產追溯資訊系統及行銷推廣，計畫主持人</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i>基隆5G智慧街區多元美食導購推動計畫，偕同計畫主持人</li>
+                        </ul>
+                    </div>
+
+                    <!-- Teaching Experience -->
+                    <div>
+                        <h4 class="flex items-center text-xl font-bold text-dark mb-4">
+                            <span class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3 text-orange-500"><i class="fa-solid fa-chalkboard-user"></i></span>
+                            專家授課經歷
+                        </h4>
+                        <div class="bg-white border border-gray-100 p-6 rounded-xl shadow-sm">
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm text-gray-600">
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>CPC (中國生產力中心) 經營管理顧問師班 講師 (第34/35/36/40屆)</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>CPC 培育中小企業成長創價能量 講師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>台大EMBA / 長榮EMBA 業師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>北科大工業設計/互動系、政大企管系、世新傳播管理系 業師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>2021 MarTech行銷科技行銷長認證班 講師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>2021/2024/2025 T大使與產業尖兵 講師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>MarTech行銷科技經理人培訓班講師 (第3-6屆)</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>2021-2023 雲世代商圈數位轉型及永續經營 輔導顧問</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>2025 新光人壽AI工具應用 企業內訓講師</li>
+                                <li class="flex items-start"><i class="fa-solid fa-star text-accent mt-1 mr-2"></i>2025 經濟部中小微企業數位轉型計畫 講師</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <p class="font-bold text-lg">嘉義民宿產業升級計畫</p>
+                <p class="text-sm text-gray-500">Proposal by Tony老師</p>
+            </div>
+            <div class="text-sm text-gray-400">
+                &copy; 2025 All Rights Reserved. Designed for Digital Transformation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Tab Switching Logic
+        function switchTab(module) {
+            const btn1 = document.getElementById('tab-module1');
+            const btn2 = document.getElementById('tab-module2');
+            const content1 = document.getElementById('content-module1');
+            const content2 = document.getElementById('content-module2');
+
+            // Reset Styles
+            const activeClass = ['bg-blue-600', 'text-white', 'ring-2', 'ring-blue-600', 'ring-offset-2'];
+            const inactiveClass = ['bg-white', 'text-gray-500', 'hover:bg-gray-100'];
+
+            if (module === 'module1') {
+                // Activate Module 1
+                btn1.classList.add(...activeClass);
+                btn1.classList.remove(...inactiveClass);
+                
+                // Deactivate Module 2
+                btn2.classList.remove(...activeClass.filter(c => c !== 'bg-blue-600' && c !== 'ring-blue-600')); // slight adjustment for color
+                btn2.classList.remove('bg-blue-600', 'text-white', 'ring-2', 'ring-blue-600');
+                btn2.classList.add(...inactiveClass);
+
+                content1.classList.remove('hidden');
+                content1.classList.add('fade-in-up');
+                content2.classList.add('hidden');
+            } else {
+                // Activate Module 2
+                btn2.classList.remove(...inactiveClass);
+                btn2.classList.add('bg-green-600', 'text-white', 'ring-2', 'ring-green-600', 'ring-offset-2'); // Use green for Line
+
+                // Deactivate Module 1
+                btn1.classList.remove(...activeClass);
+                btn1.classList.add(...inactiveClass);
+
+                content1.classList.add('hidden');
+                content2.classList.remove('hidden');
+                content2.classList.add('fade-in-up');
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+            }
+        });
+
+        // Simple Card Toggle for Mobile/Desktop click
+        function toggleCard(card) {
+            // In a real app we might want to expand a modal, 
+            // but here we just trigger the hover effect programmatically for touch devices
+            // or we could add a specific class. 
+            // The CSS hover works for mouse, this is a placeholder for touch logic if needed.
+        }
+    </script>
+</body>
+</html>
